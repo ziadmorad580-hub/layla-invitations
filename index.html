@@ -671,6 +671,22 @@ body.guest.previewing.admin-unlocked .guest-back:not([hidden]){display:block!imp
 .admin-bar .btn{padding:11px 20px;font-size:15px}
 @media(max-width:760px){.admin-bar form{flex-direction:column;align-items:stretch;width:100%}
   .admin-bar input{width:100%}}
+/* public visitors: templates are view-only — the instant editor is owner-only */
+#editor .panel{display:none}
+body.admin-unlocked #editor .panel{display:block}
+body.guest #editor .panel{display:none!important}
+.editor{grid-template-columns:1fr;justify-items:center}
+body.admin-unlocked .editor{grid-template-columns:1fr 400px;justify-items:stretch}
+@media(max-width:960px){body.admin-unlocked .editor{grid-template-columns:1fr}}
+.card .acts{grid-template-columns:1.35fr 1fr}
+.pv-actions{width:min(560px,100%);text-align:center;margin-top:6px}
+.pv-actions .pv-now{font-weight:900;font-size:18px;margin:0 0 4px}
+.pv-actions .pv-now span{color:var(--accent2)}
+.pv-actions .pv-note2{color:var(--muted);line-height:1.9;margin:0 0 16px;font-size:15px}
+.pv-actions .pv-btns2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pv-actions .pv-btns2 .btn{padding:13px 24px}
+body.admin-unlocked .pv-actions{display:none}
+body.guest .pv-actions{display:none!important}
 </style>
 
 <style id="polish-v8">
@@ -722,7 +738,7 @@ body.guest .scroll-progress{position:fixed;top:0;height:4px;z-index:85}
 <nav><div class="nav-in">
   <a class="logo" href="#top"><span class="mark">ل</span><span>ليلة<small>دعوات أفراح إلكترونية</small></span></a>
   <div class="nav-links">
-    <a href="#templates">القوالب</a><a href="#why">لماذا ليلة؟</a><a href="#editor">جرّب الدعوة</a><a href="#packages">الباقات</a>
+    <a href="#templates">القوالب</a><a href="#why">لماذا ليلة؟</a><a href="#editor">معاينة حية</a><a href="#packages">الباقات</a>
     <a href="#delivery">كيف تطلب؟</a><a href="#faq">الأسئلة</a><a href="#order" class="nav-cta">اطلب دعوتك</a>
   </div>
 </div></nav>
@@ -773,7 +789,7 @@ body.guest .scroll-progress{position:fixed;top:0;height:4px;z-index:85}
   <div class="sec-head">
     <span class="kicker">قوالب ليلة</span>
     <h2>60 قالبًا… اختر ما يشبه قصتكم</h2>
-    <p>من الذهبي الفاخر إلى الوردي الرومانسي والليلي والتراثي. ابحث أو صفِّ حسب الفئة، وشاهد كل قالب بظرفه المختوم قبل أن تختار.</p>
+    <p>من الذهبي الفاخر إلى الوردي الرومانسي والليلي والتراثي. ابحث أو صفِّ حسب الفئة، وافتح معاينة حية لأي قالب ببيانات تجريبية، ثم اطلب ما يعجبك عبر واتساب وسنجهّزه بأسمائكم.</p>
   </div>
   <div class="tools">
     <div class="searchbar"><input id="search" type="search" placeholder="ابحث عن قالب… مثال: ذهبي، وردي" aria-label="بحث في القوالب"></div>
@@ -807,7 +823,7 @@ body.guest .scroll-progress{position:fixed;top:0;height:4px;z-index:85}
   <div class="sec-head">
     <span class="kicker">معاينة حية</span>
     <h2>افتح الدعوة… ودع الليلة تبدأ</h2>
-    <p>هذه تجربة حقيقية كما سيراها ضيوفكم. غيّر الأسماء والتاريخ والموسيقى، ثم افتح الظرف في الهاتف وشاهد الأقسام تتوالى أثناء التمرير.</p>
+    <p>هذه معاينة حية ببيانات تجريبية، كما سيراها ضيوفكم تمامًا: افتح الظرف، اسمع الموسيقى، ومرّر لترى الأقسام تتوالى واحدة تلو الأخرى. أعجبك القالب؟ اطلبه عبر واتساب وسنجهّزه بأسمائكم وتفاصيل ليلتكم.</p>
   </div>
   <div class="editor">
     <div class="panel">
@@ -855,6 +871,15 @@ body.guest .scroll-progress{position:fixed;top:0;height:4px;z-index:85}
       <div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
       <button class="guest-back" id="guestBack" type="button" hidden>← عودة للوحة التحكم</button>
       <div class="scr" id="preview"></div>
+    </div>
+    <div class="pv-actions">
+      <p class="pv-now">القالب المعروض: <span id="pvTplName">—</span> · 750 جنيهًا</p>
+      <p class="pv-note2">المعاينة ببيانات تجريبية للفرجة فقط — عند الطلب نجهّز الدعوة بأسمائكم وتاريخكم وقاعتكم، ونرسل لكم رابطكم الخاص ورمز QR على واتساب.</p>
+      <div class="pv-btns2">
+        <a class="btn btn-rose" id="pvOrder" href="https://wa.me/201090857974" target="_blank" rel="noopener">اطلب هذا القالب عبر واتساب</a>
+        <button class="btn btn-soft" id="pvReplay" type="button">إعادة فتح الظرف</button>
+        <button class="btn btn-soft" id="pvRandom" type="button">جرّب قالبًا آخر</button>
+      </div>
     </div>
   </div>
 </div></section>
@@ -1307,7 +1332,12 @@ function miniHTML(t,d){return stageHTML(t,d)}
 var SAMPLE={groom:"أحمد",bride:"سارة",dateObj:new Date(Date.now()+45*864e5),time:"20:00",venue:"قاعة اللؤلؤة",city:"القاهرة",pre:"دعوة زفاف"};
 
 
-/* ---------- gallery ---------- */
+/* ---------- gallery (public: view-only, order via WhatsApp) ---------- */
+var OWNER_WA="201090857974";
+function tplWaHref(t){
+  var msg="أهلًا ليلة، عجبني قالب «"+t.name+"» ("+t.catName+") بسعر 750 جنيهًا وعاوز أطلبه لدعوة فرحي. ممكن التفاصيل؟";
+  return "https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(msg);
+}
 var activeCat="all";
 var chipsHTML='<button class="chip on" data-cat="all" type="button">الكل <small>'+TEMPLATES.length+'</small></button>'
   +CATS.map(function(c){return '<button class="chip" data-cat="'+c.id+'" type="button">'+c.name+" <small>"
@@ -1326,7 +1356,7 @@ function renderGrid(){
       +'<p class="desc">'+t.desc+"</p>"
       +'<div class="meta"><span class="tag">'+t.catName+'</span><span class="tag tier">750 جنيهًا</span>'
       +'<span class="tag">ظرف '+t.env.name+"</span></div>"
-      +'<div class="acts"><button class="btn btn-rose" type="button" data-use="'+t.id+'">اختر هذا القالب</button>'
+      +'<div class="acts"><a class="btn btn-rose" target="_blank" rel="noopener" href="'+tplWaHref(t)+'">اطلب هذا القالب</a>'
       +'<button class="btn btn-preview" type="button" data-preview="'+t.id+'">▶ معاينة حية</button></div></article>';
   }).join("");
 }
@@ -1338,9 +1368,7 @@ $("chips").addEventListener("click",function(e){
 });
 $("search").addEventListener("input",renderGrid);
 $("grid").addEventListener("click",function(e){
-  var u=e.target.closest("[data-use]"),p=e.target.closest("[data-preview]");
-  if(u){selectTemplate(+u.dataset.use);document.getElementById("order").scrollIntoView({behavior:"smooth"});
-    toast("اخترت تصميم «"+state.tpl.name+"» — حدّد الإضافات وشاهد الإجمالي فورًا")}
+  var p=e.target.closest("[data-preview]");
   if(p){selectTemplate(+p.dataset.preview);document.getElementById("editor").scrollIntoView({behavior:"smooth"});
     toast("معاينة حية لتصميم «"+state.tpl.name+"» — اضغط لفتح الدعوة واسمع الموسيقى")}
 });
@@ -1874,6 +1902,8 @@ function selectTemplate(id){
   stopMusic();stopAutoScroll();
   document.querySelectorAll(".sw").forEach(function(s){s.classList.toggle("on",!s.dataset.sw)});
   $("oTpl").value=String(id);
+  if($("pvOrder"))$("pvOrder").href=tplWaHref(state.tpl);
+  if($("pvTplName"))$("pvTplName").textContent=state.tpl.name+" — "+state.tpl.catName;
   if(state.tpl.cat==="katb"&&state.music!=="none")setMusic("none");
   renderPreview();updateOrder();
 }
@@ -1888,6 +1918,16 @@ $("songRequest").addEventListener("input",function(){
 $("randomTpl").addEventListener("click",function(){
   var id=Math.floor(Math.random()*TEMPLATES.length);selectTemplate(id);
   toast("تصميم «"+state.tpl.name+"» — "+state.tpl.catName);
+});
+$("pvRandom").addEventListener("click",function(){
+  var id=Math.floor(Math.random()*TEMPLATES.length);selectTemplate(id);
+  toast("تصميم «"+state.tpl.name+"» — "+state.tpl.catName);
+});
+$("pvReplay").addEventListener("click",function(){
+  state.opened=false;state.justOpened=false;stopMusic();stopAutoScroll();
+  renderPreview();
+  document.querySelector(".phone-big").scrollIntoView({behavior:"smooth",block:"center"});
+  toast("الظرف اتقفل — اضغط لفتح الدعوة وتجربة الموسيقى");
 });
 $("goOrder").addEventListener("click",function(){
   document.getElementById("order").scrollIntoView({behavior:"smooth"});
@@ -1963,9 +2003,7 @@ function orderText(){
     "الأغنية المطلوبة: "+($("oSong").value.trim()||"—"),
     "الإضافات: "+(adds.length?adds.map(function(a){return a.name+" (+ "+a.price+" ج)"}).join("، "):"بدون إضافات"),
     "الإجمالي: "+totalLabel(p,state.addons),
-    "العروسان: "+d.groom+" و"+d.bride,
-    "تاريخ المناسبة: "+fmtDate($("oDate").value?new Date($("oDate").value+"T00:00:00"):d.dateObj),
-    "المكان: "+(d.venue||"—")+" — "+(d.city||"—")];
+    "تاريخ المناسبة: "+($("oDate").value?fmtDate(new Date($("oDate").value+"T00:00:00")):"—")];
   if($("oNotes").value.trim())lines.push("ملحوظات: "+$("oNotes").value.trim());
   lines.push("","سأرسل الصور والتفاصيل الكاملة هنا عبر واتساب، وأنتظر استلام الرابط الخاص ورمز QR في المحادثة نفسها.");
   return lines.join("\n");
@@ -2466,9 +2504,10 @@ window.addEventListener("hashchange",function(){
   else if(state.guest)exitGuest();
 });
 /* ---------- hidden owner access: ?admin=1 or long-press the logo, password-gated ---------- */
-var ADMIN_PASS_KEY="layla_admin_pass_hash_v1",ADMIN_SESSION_KEY="layla_admin_unlocked_v1";
-/* only a hash of the temporary password ships in the page, never the password itself */
-var ADMIN_DEFAULT_HASH="243c66690f0ff584";
+var ADMIN_PASS_KEY="layla_admin_pass_hash_v2",ADMIN_SESSION_KEY="layla_admin_unlocked_v1";
+/* only a hash of the default password (0000) ships in the page, never the password itself;
+   the owner can change it from inside the dashboard (saved on that device) */
+var ADMIN_DEFAULT_HASH="93a334aaf094e14d";
 function passHash(s){
   var h1=0xdeadbeef^0x9e3779b9,h2=0x41c6ce57^0x9e3779b9,str="layla-admin:"+s;
   for(var i=0;i<str.length;i++){var ch=str.charCodeAt(i);
